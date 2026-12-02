@@ -24,7 +24,7 @@ func main() {
 		return
 	}
 
-	ctx = log.InContext(ctx)
+	ctx = logger.InContext(ctx, log)
 
 	app.New(ctx).Run(ctx)
 }

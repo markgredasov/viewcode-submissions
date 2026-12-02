@@ -6,7 +6,6 @@ import (
 
 	errs "github.com/markgredasov/viewcode-submissions/internal/errors"
 	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
-	"go.uber.org/zap"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -24,7 +23,7 @@ func NewHandler(log *logger.Logger) *handler {
 func (h *handler) GRPCError(err error, msg string) error {
 	var (
 		statusCode codes.Code
-		logFunc    func(string, ...zap.Field)
+		logFunc    func(string, ...any)
 	)
 
 	switch {
@@ -53,14 +52,14 @@ func (h *handler) GRPCError(err error, msg string) error {
 		logFunc = h.log.Error
 	}
 
-	logFunc(msg, zap.Error(err))
+	logFunc(msg, logger.Err(err))
 
 	return h.errorResponse(statusCode, err, msg)
 }
 
 func (h *handler) Panic(p any, msg string) error {
 	err := fmt.Errorf("unexpected panic: %v", p)
-	h.log.Error(msg, zap.Error(err))
+	h.log.Error(msg, logger.Err(err))
 
 	return h.errorResponse(codes.Internal, err, msg)
 }

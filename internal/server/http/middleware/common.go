@@ -8,7 +8,6 @@ import (
 	"github.com/google/uuid"
 	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/http/response"
-	"go.uber.org/zap"
 )
 
 var (
@@ -39,9 +38,9 @@ func Logger(l *logger.Logger) Middleware {
 			requestID := r.Header.Get(requestIDHeader)
 
 			logger := l.With(
-				zap.String("Request-ID", requestID),
-				zap.String("Method", r.Method),
-				zap.String("URL", r.URL.String()),
+				logger.String("Request-ID", requestID),
+				logger.String("Method", r.Method),
+				logger.String("URL", r.URL.String()),
 			)
 
 			//nolint:staticcheck // not needed
@@ -77,22 +76,24 @@ func Trace() Middleware {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			ctx := r.Context()
-			logger := logger.FromContext(ctx)
+			log := logger.FromContext(ctx)
 
 			writer := response.NewResponseWriter(w)
 
 			start := time.Now().UTC()
-			logger.Debug(
+			log.DebugContext(
+				ctx,
 				">>> incoming HTTP request",
-				zap.Time("time", start),
+				logger.Time("time", start),
 			)
 
 			next.ServeHTTP(writer, r)
 
-			logger.Debug(
+			log.DebugContext(
+				ctx,
 				"<<< done HTTP request",
-				zap.Int("status-code", writer.GetStatusCode()),
-				zap.Duration("latency", time.Since(start)),
+				logger.Int("status-code", writer.GetStatusCode()),
+				logger.Duration("latency", time.Since(start)),
 			)
 		})
 	}

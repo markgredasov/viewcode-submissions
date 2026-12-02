@@ -11,7 +11,6 @@ import (
 	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/interceptor/iplimiter"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/response"
-	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/peer"
@@ -47,11 +46,11 @@ func Logger(l *logger.Logger) Unary {
 		requestID := metadata.ValueFromIncomingContext(ctx, requestIDHeader)[0]
 
 		log := l.With(
-			zap.String("Request-ID", requestID),
-			zap.String("Method", info.FullMethod),
+			logger.String("Request-ID", requestID),
+			logger.String("Method", info.FullMethod),
 		)
 
-		ctx = log.InContext(ctx)
+		ctx = logger.InContext(ctx, log)
 
 		return handler(ctx, req)
 	}
@@ -77,19 +76,21 @@ func Trace() Unary {
 		log := logger.FromContext(ctx)
 		start := time.Now().UTC()
 
-		log.Debug(
+		log.DebugContext(
+			ctx,
 			">>> incoming gRPC request",
-			zap.Time("time", start),
+			logger.Time("time", start),
 		)
 
 		resp, err := handler(ctx, req)
 
 		statusCode := response.GetStatusCode(err)
 
-		log.Debug(
+		log.DebugContext(
+			ctx,
 			"<<< done gRPC request",
-			zap.String("status-code", statusCode.String()),
-			zap.Duration("latency", time.Since(start)),
+			logger.String("status-code", statusCode.String()),
+			logger.Duration("latency", time.Since(start)),
 		)
 
 		return resp, err

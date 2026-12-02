@@ -8,7 +8,6 @@ import (
 
 	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/interceptor"
-	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 )
@@ -51,9 +50,10 @@ func (g *GRPCServer) Run(ctx context.Context) error {
 			close(ch)
 		}()
 
-		g.log.Warn(
+		g.log.WarnContext(
+			ctx,
 			"gRPC server started",
-			zap.String("address", g.config.Address),
+			logger.String("address", g.config.Address),
 		)
 
 		err = g.server.Serve(listener)
@@ -67,13 +67,13 @@ func (g *GRPCServer) Run(ctx context.Context) error {
 	case err = <-ch:
 		return fmt.Errorf("serve gRPC server: %w", err)
 	case <-ctx.Done():
-		g.log.Warn("shutdown gRPC server")
-
 		shutdownCtx, cancel := context.WithTimeout(
 			context.Background(),
 			g.config.ShutdownTimeout,
 		)
 		defer cancel()
+
+		g.log.WarnContext(shutdownCtx, "shutdown gRPC server")
 
 		done := make(chan struct{})
 		go func() {
@@ -83,7 +83,7 @@ func (g *GRPCServer) Run(ctx context.Context) error {
 
 		select {
 		case <-done:
-			g.log.Warn("gRPC server stopped")
+			g.log.WarnContext(shutdownCtx, "gRPC server stopped")
 		case <-shutdownCtx.Done():
 			g.server.Stop()
 			return fmt.Errorf("shutdown gRPC server forcefully")

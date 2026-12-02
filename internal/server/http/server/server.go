@@ -8,7 +8,6 @@ import (
 
 	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/http/middleware"
-	"go.uber.org/zap"
 )
 
 type HTTPServer struct {
@@ -50,9 +49,10 @@ func (h *HTTPServer) Run(ctx context.Context) error {
 			close(ch)
 		}()
 
-		h.log.Warn(
+		h.log.WarnContext(
+			ctx,
 			"HTTP server started",
-			zap.String("address", h.config.Address),
+			logger.String("address", h.config.Address),
 		)
 
 		err := server.ListenAndServe()
@@ -66,20 +66,20 @@ func (h *HTTPServer) Run(ctx context.Context) error {
 	case err := <-ch:
 		return fmt.Errorf("listen and serve HTTP server: %w", err)
 	case <-ctx.Done():
-		h.log.Warn("shutdown HTTP server")
 		shutdownCtx, cancel := context.WithTimeout(
 			context.Background(),
 			h.config.ShutdownTimeout,
 		)
-
 		defer cancel()
+
+		h.log.WarnContext(shutdownCtx, "shutdown HTTP server")
 
 		if err := server.Shutdown(shutdownCtx); err != nil {
 			_ = server.Close()
 			return fmt.Errorf("shutdown HTTP server: %w", err)
 		}
 
-		h.log.Warn("HTTP server stopped")
+		h.log.WarnContext(shutdownCtx, "HTTP server stopped")
 	}
 
 	return nil

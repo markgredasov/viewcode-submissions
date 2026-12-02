@@ -11,7 +11,6 @@ import (
 	submissionsrepository "github.com/markgredasov/viewcode-submissions/internal/repository/postgres/submissions"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/registry"
 	submissionsservice "github.com/markgredasov/viewcode-submissions/internal/service/submissions"
-	"go.uber.org/zap"
 )
 
 type diContainer struct {
@@ -35,7 +34,7 @@ func (d *diContainer) initPool(ctx context.Context) {
 	config := dbpostgres.NewConfigMust()
 	pool, err := dbpostgres.NewConnectionPool(ctx, config)
 	if err != nil {
-		log.Error("initialize pool", zap.Error(err))
+		log.ErrorContext(ctx, "initialize pool", logger.Err(err))
 		os.Exit(1)
 	}
 

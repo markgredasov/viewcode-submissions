@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
-	"go.uber.org/zap"
 )
 
 type closeFn struct {
@@ -59,7 +58,7 @@ func (c *closer) closeAll(ctx context.Context) error {
 			return
 		}
 
-		log.Debug("closing all resources")
+		log.DebugContext(ctx, "closing all resources")
 
 		var errs []error
 
@@ -67,14 +66,14 @@ func (c *closer) closeAll(ctx context.Context) error {
 			start := time.Now()
 
 			if err := f.fn(ctx); err != nil {
-				log.Error("failed to close resource", zap.String("name", f.name), zap.Error(err))
+				log.ErrorContext(ctx, "failed to close resource", logger.String("name", f.name), logger.Err(err))
 				errs = append(errs, err)
 			} else {
-				log.Debug("resource closed", zap.String("name", f.name), zap.Duration("duration", time.Since(start)))
+				log.DebugContext(ctx, "resource closed", logger.String("name", f.name), logger.Duration("duration", time.Since(start)))
 			}
 		}
 
-		log.Debug("all resources closed")
+		log.DebugContext(ctx, "all resources closed")
 		result = errors.Join(errs...)
 	})
 
