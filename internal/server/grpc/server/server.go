@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/markgredasov/viewcode-submissions/internal/logger"
+	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/interceptor"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"

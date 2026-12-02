@@ -3,7 +3,7 @@ package submissionshandler
 import (
 	"context"
 
-	"github.com/markgredasov/viewcode-submissions/internal/logger"
+	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/response"
 	submissions_v1 "github.com/markgredasov/viewcode-submissions/pkg/api/v1"
 )

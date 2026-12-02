@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/markgredasov/viewcode-submissions/internal/logger"
+	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/http/middleware"
 	"go.uber.org/zap"
 )

@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/markgredasov/viewcode-submissions/internal/app/closer"
-	"github.com/markgredasov/viewcode-submissions/internal/logger"
+	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/interceptor"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/interceptor/iplimiter"
 	grpcserver "github.com/markgredasov/viewcode-submissions/internal/server/grpc/server"

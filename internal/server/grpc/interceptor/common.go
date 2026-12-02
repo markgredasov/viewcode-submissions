@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	errs "github.com/markgredasov/viewcode-submissions/internal/errors"
-	"github.com/markgredasov/viewcode-submissions/internal/logger"
+	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/interceptor/iplimiter"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/response"
 	"go.uber.org/zap"

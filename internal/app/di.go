@@ -5,9 +5,9 @@ import (
 	"os"
 
 	"github.com/markgredasov/viewcode-submissions/internal/app/closer"
-	dbpostgres "github.com/markgredasov/viewcode-submissions/internal/database/postgres"
 	submissionshandler "github.com/markgredasov/viewcode-submissions/internal/handler/submissions"
-	"github.com/markgredasov/viewcode-submissions/internal/logger"
+	dbpostgres "github.com/markgredasov/viewcode-submissions/internal/platform/database/postgres"
+	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	submissionsrepository "github.com/markgredasov/viewcode-submissions/internal/repository/postgres/submissions"
 	"github.com/markgredasov/viewcode-submissions/internal/server/grpc/registry"
 	submissionsservice "github.com/markgredasov/viewcode-submissions/internal/service/submissions"

@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/markgredasov/viewcode-submissions/internal/logger"
+	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 	"go.uber.org/zap"
 )
 

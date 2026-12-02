@@ -7,7 +7,7 @@ import (
 	"syscall"
 
 	"github.com/markgredasov/viewcode-submissions/internal/app"
-	"github.com/markgredasov/viewcode-submissions/internal/logger"
+	"github.com/markgredasov/viewcode-submissions/internal/platform/logger"
 )
 
 func main() {

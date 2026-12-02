@@ -2,9 +2,9 @@ package submissionsrepository
 
 import (
 	"github.com/jackc/pgx/v5"
-	dbpostgres "github.com/markgredasov/viewcode-submissions/internal/database/postgres"
 	"github.com/markgredasov/viewcode-submissions/internal/domain/submission"
 	errs "github.com/markgredasov/viewcode-submissions/internal/errors"
+	dbpostgres "github.com/markgredasov/viewcode-submissions/internal/platform/database/postgres"
 )
 
 type Repository struct {
